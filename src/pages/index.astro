@@ -11,19 +11,19 @@ const jobs = [
     dates: 'Mar 2023 – present',
     role: 'Data & Signal Processing Engineer (consultant)',
     place: 'Adentis, on assignment at Renault Group',
-    text: 'I develop software that turns vehicle test measurements into objective indicators for engineers. I created an automated pipeline that checks each test as soon as it ends and produces traceable reports. I am also the main contributor to a real-time measurement system used in the vehicle. Mostly Python and MATLAB.',
+    text: 'I turn vehicle test measurements into objective indicators for engineers, with automated checks and traceable reports. Mostly Python and MATLAB.',
   },
   {
     dates: 'Mar – Aug 2022',
     role: 'Computer Vision Research Intern',
     place: 'Thales Research & Technology',
-    text: 'I developed and tested image processing algorithms for a multi-camera vision system: image fusion, sensor correction and noise reduction, for real-time object detection and tracking.',
+    text: 'Image processing algorithms for a multi-camera vision system, for real-time object detection and tracking.',
   },
   {
     dates: 'May – Aug 2021',
     role: 'Medical Image Processing Intern',
     place: 'Institut Langevin (CNRS)',
-    text: 'I built an automated analysis system for retinal images. It finds blood vessels, tells arteries from veins, aligns images taken at different times, and measures vessel features linked to eye condition.',
+    text: 'Automated analysis of retinal images, to measure vessel features linked to eye condition.',
   },
 ];
 
@@ -81,8 +81,7 @@ const skills = [
     <p class="headline">Signal Processing & Data Engineer</p>
     <p>
       I turn raw measurements into numbers people can trust, and into tools they can use. I have done this for more
-      than three years in automotive R&D, after training in signal and image processing at Institut d’Optique Graduate
-      School.
+      than three years in automotive R&D, as a consultant at Renault Group.
     </p>
     <ul class="links">
       <li><a href="https://github.com/MalekAzaiz">GitHub</a></li>
@@ -105,8 +104,9 @@ const skills = [
                 </h3>
                 <span class:list={['status', { active: data.status === 'live' }]}>{data.status}</span>
               </div>
+              <p class="proof">{data.proof}</p>
               <p>{data.summary}</p>
-              <p class="tools">{data.tools.slice(0, 5).join(', ')}</p>
+              <p class="tools">{data.tools.slice(0, 4).join(', ')}</p>
             </li>
           ))
         }

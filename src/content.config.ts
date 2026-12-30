@@ -8,6 +8,8 @@ const projects = defineCollection({
     z.strictObject({
       title: z.string(),
       summary: z.string(),
+      /** One short, checked fact shown on the home page card. */
+      proof: z.string().max(60),
       status: z.enum(['live', 'complete', 'in progress']),
       order: z.number().int(),
       tools: z.array(z.string()).min(1),

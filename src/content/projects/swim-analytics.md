@@ -1,6 +1,7 @@
 ---
 title: swim-analytics
 summary: A dashboard that turns smartwatch swim data into clear performance indicators for triathlon training.
+proof: 50 automated tests, public code
 status: complete
 order: 2
 tools: [Python, pandas, Streamlit, Plotly, pytest, GitHub Actions, Claude Code]

@@ -1,13 +1,14 @@
 ---
 title: Football Fun Index
 summary: A score for how entertaining a football match was, and a model that tries to predict it before kickoff.
+proof: 9,651 matches scored from 0 to 100
 status: in progress
 order: 4
 tools: [Python, dbt, DuckDB, scikit-learn, MLflow, FastAPI, Streamlit, Docker, Claude Code]
 result: 9,651 matches scored. Predicting the score before kickoff is much harder. On the test season, the selected model’s average error was 24.33 points, against 24.37 for always predicting the average, a gain too small to rule out luck.
-image: ./images/football-fun-index.svg
-imageAlt: Diagram of the project. Match data is cleaned and tested with dbt, then gives a fun score and pre-match features. Both train a model, served by an API and a dashboard.
-imageCaption: From match statistics to a prediction.
+image: ./images/football-fun-index.png
+imageAlt: Dashboard page for Tottenham Hotspur 3-4 Chelsea. Fun score 99.5 out of 100, with a bar for each of the four categories and a sentence explaining the score.
+imageCaption: One match in the dashboard, with its score explained.
 ---
 
 ## The problem

@@ -14,7 +14,7 @@ const projects = readdirSync(content)
   .map((f) => {
     const text = readFileSync(new URL(f, content), 'utf8');
     const links = ['demo', 'api', 'repo'].map((l) => field(text, l)).filter(Boolean);
-    return { id: f.slice(0, -3), title: field(text, 'title'), order: Number(field(text, 'order')), links };
+    return { id: f.slice(0, -3), title: field(text, 'title'), proof: field(text, 'proof'), order: Number(field(text, 'order')), links };
   })
   .sort((a, b) => a.order - b.order);
 
@@ -24,6 +24,15 @@ for (const p of projects) pages[p.id] = read(`projects/${p.id}/index.html`);
 test('the home page lists every project, in order', () => {
   const found = [...pages.home.matchAll(/href="\/projects\/([^/"]+)\/"/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(found)], projects.map((p) => p.id));
+});
+
+test('each home page card shows its proof', () => {
+  for (const p of projects) assert.ok(p.proof && pages.home.includes(p.proof), p.id);
+});
+
+test('the link preview image exists', () => {
+  assert.ok(pages.home.includes('content="https://malekazaiz.github.io/preview.png"'));
+  assert.ok(existsSync(new URL('preview.png', dist)));
 });
 
 test('the home page shows the headline and contact links', () => {
@@ -44,9 +53,11 @@ for (const p of projects) {
     assert.match(html, /<figure[^>]*>\s*<img[^>]*alt="[^"]{20,}"/);
   });
 
-  test(`${p.id}: shows its links, and no empty Links section`, () => {
+  test(`${p.id}: shows its links before the text, or no link list`, () => {
     for (const url of p.links) assert.ok(pages[p.id].includes(`href="${url}"`), url);
-    assert.equal(/<h2[^>]*>Links<\/h2>/.test(pages[p.id]), p.links.length > 0);
+    const list = pages[p.id].indexOf('aria-label="Project links"');
+    assert.equal(list > 0, p.links.length > 0);
+    assert.ok(list < pages[p.id].indexOf('The problem</h2>'));
   });
 }
 

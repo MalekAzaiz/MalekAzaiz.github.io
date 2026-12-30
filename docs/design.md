@@ -26,9 +26,9 @@ Blog, French version, contact form, analytics, custom domain.
 | Jekyll | Built into GitHub Pages, but local preview needs Ruby |
 
 ## Pages
-**Home:** photo, name, one-line headline, links (GitHub, LinkedIn, email), project cards, short work experience section in general terms, education and certificates (as text, no scans), skills.
+**Home:** photo, name, one-line headline, links (GitHub, LinkedIn, email), project cards in a compact grid, each with one checked figure, short work experience section in general terms, education and certificates (as text, no scans), skills.
 
-**Project page**, same structure for each: the problem, what I built, one diagram or screenshot, one measured result, tools, links.
+**Project page**, same structure for each: links at the top, the problem, what I built, one diagram or screenshot, one measured result, tools.
 
 | Order | Project | Links | Status |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Blog, French version, contact form, analytics, custom domain.
 | 4 | Football Fun Index | none yet | in progress |
 
 ## Project file
-`src/content/projects/<name>.md`, with checked fields: title, summary, status, order, tools, result, image, and optional links (demo, API, repo). The build fails if a required field is missing. Cards and pages are generated from these files.
+`src/content/projects/<name>.md`, with checked fields: title, summary, proof, status, order, tools, result, image, and optional links (demo, API, repo). The build fails if a required field is missing. Cards and pages are generated from these files.
 
 ## Look
 Clean and text-first, one accent colour, light and dark themes, readable on mobile, keyboard accessible. Little or no JavaScript. A short contents list stays on the left on wide screens.

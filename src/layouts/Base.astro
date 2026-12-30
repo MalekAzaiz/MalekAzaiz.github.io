@@ -23,6 +23,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/preview.png', Astro.site)} />
+    <meta property="og:image:alt" content="Malek Azaiz, Signal Processing & Data Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>

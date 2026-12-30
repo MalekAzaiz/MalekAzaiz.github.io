@@ -19,17 +19,30 @@ const sections: [string, string][] = [
   ...headings.filter((h) => h.depth === 2).map((h): [string, string] => [h.slug, h.text]),
   ['result', 'Measured result'],
   ['tools', 'Tools'],
-  ...(links.length > 0 ? [['links', 'Links'] as [string, string]] : []),
 ];
 ---
 
 <Base title={`${data.title}, by Malek Azaiz`} description={data.summary} sections={sections}>
-  <nav class="back" aria-label="Site"><a href="/">Malek Azaiz</a></nav>
+  <nav class="back links" aria-label="Site">
+    <a href="/">Malek Azaiz</a>
+    <a href="/#projects">All projects</a>
+  </nav>
   <main id="content" class="project">
     <header>
       <h1>{data.title}</h1>
       <p class="headline">{data.summary}</p>
       <p><span class:list={['status', { active: data.status === 'live' }]}>{data.status}</span></p>
+      {
+        links.length > 0 && (
+          <ul class="links actions" aria-label="Project links">
+            {links.map((link) => (
+              <li>
+                <a href={link.url}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </header>
 
     <Content />
@@ -44,20 +57,5 @@ const sections: [string, string][] = [
 
     <h2 id="tools">Tools</h2>
     <p>{data.tools.join(', ')}</p>
-
-    {
-      links.length > 0 && (
-        <>
-          <h2 id="links">Links</h2>
-          <ul class="links">
-            {links.map((link) => (
-              <li>
-                <a href={link.url}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )
-    }
   </main>
 </Base>

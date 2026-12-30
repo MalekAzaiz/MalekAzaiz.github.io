@@ -1,6 +1,7 @@
 ---
 title: kora-elo
 summary: Strength ratings for football clubs in Europe’s five big leagues, updated every day and served by a public API and web page.
+proof: 46,000+ matches rated since 2000
 status: live
 order: 1
 tools: [Python, FastAPI, SQLite, Docker, Google Cloud Run, Cloud Build, React, TypeScript, Claude Code]
@@ -23,4 +24,4 @@ A league table says who has the most points, not how strong a team is today or h
 - **A public API and web page** to browse league tables on any date and compare the history of clubs.
 - **Automated delivery:** every push to the main branch is tested, then deployed to Google Cloud.
 
-Each league is rated on its own scale, so ratings from two different leagues cannot be compared yet. Match data comes from [football-data.co.uk](https://www.football-data.co.uk/). Built with Claude Code as a pair programmer.
+Each league is rated on its own scale, so ratings from two different leagues cannot be compared yet. The code is not public yet. Match data comes from [football-data.co.uk](https://www.football-data.co.uk/). Built with Claude Code as a pair programmer.
