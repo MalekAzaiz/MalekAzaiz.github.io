@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content, headings } = await render(project);
+const links = [
+  { label: 'Live demo', url: data.demo },
+  { label: 'API documentation', url: data.api },
+  { label: 'Source code', url: data.repo },
+].filter((link) => link.url);
+const sections: [string, string][] = [
+  ...headings.filter((h) => h.depth === 2).map((h): [string, string] => [h.slug, h.text]),
+  ['result', 'Measured result'],
+  ['tools', 'Tools'],
+  ...(links.length > 0 ? [['links', 'Links'] as [string, string]] : []),
+];
+---
+
+<Base title={`${data.title}, by Malek Azaiz`} description={data.summary} sections={sections}>
+  <nav class="back" aria-label="Site"><a href="/">Malek Azaiz</a></nav>
+  <main id="content" class="project">
+    <header>
+      <h1>{data.title}</h1>
+      <p class="headline">{data.summary}</p>
+      <p><span class:list={['status', { active: data.status === 'live' }]}>{data.status}</span></p>
+    </header>
+
+    <Content />
+
+    <figure>
+      <Image src={data.image} alt={data.imageAlt} widths={[480, 960, 1440]} sizes="(max-width: 48rem) 100vw, 44rem" />
+      {data.imageCaption && <figcaption>{data.imageCaption}</figcaption>}
+    </figure>
+
+    <h2 id="result">Measured result</h2>
+    <p class="result">{data.result}</p>
+
+    <h2 id="tools">Tools</h2>
+    <p>{data.tools.join(', ')}</p>
+
+    {
+      links.length > 0 && (
+        <>
+          <h2 id="links">Links</h2>
+          <ul class="links">
+            {links.map((link) => (
+              <li>
+                <a href={link.url}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </main>
+</Base>

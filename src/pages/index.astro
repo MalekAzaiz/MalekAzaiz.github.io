@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import photo from '../images/malek-azaiz.jpg';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const jobs = [
+  {
+    dates: 'Mar 2023 – present',
+    role: 'Data & Signal Processing Engineer (consultant)',
+    place: 'Adentis, on assignment at Renault Group',
+    text: 'I develop software that turns vehicle test measurements into objective indicators for engineers. I created an automated pipeline that checks each test as soon as it ends and produces traceable reports. I am also the main contributor to a real-time measurement system used in the vehicle. Mostly Python and MATLAB.',
+  },
+  {
+    dates: 'Mar – Aug 2022',
+    role: 'Computer Vision Research Intern',
+    place: 'Thales Research & Technology',
+    text: 'I developed and tested image processing algorithms for a multi-camera vision system: image fusion, sensor correction and noise reduction, for real-time object detection and tracking.',
+  },
+  {
+    dates: 'May – Aug 2021',
+    role: 'Medical Image Processing Intern',
+    place: 'Institut Langevin (CNRS)',
+    text: 'I built an automated analysis system for retinal images. It finds blood vessels, tells arteries from veins, aligns images taken at different times, and measures vessel features linked to eye condition.',
+  },
+];
+
+const degrees = [
+  {
+    dates: '2019 – 2022',
+    name: 'Diplôme d’Ingénieur (Master’s degree), signal and image processing',
+    place: 'Institut d’Optique Graduate School, Université Paris-Saclay',
+  },
+  {
+    dates: '2017 – 2019',
+    name: 'Preparatory classes in physics and chemistry',
+    place: 'IPEST, Tunisia',
+  },
+];
+
+const certificates = [
+  { name: 'Python 3 Certification, with honors', by: 'CodinGame, Dec 2022' },
+  {
+    name: 'Advanced Computer Vision with TensorFlow',
+    by: 'DeepLearning.AI on Coursera, Nov 2022',
+    url: 'https://www.coursera.org/account/accomplishments/verify/CHNBXV4HCREV',
+  },
+  {
+    name: 'Python Project: pillow, tesseract, and opencv',
+    by: 'University of Michigan on Coursera, May 2022',
+    url: 'https://www.coursera.org/account/accomplishments/verify/GCNMAJ7TX36V',
+  },
+];
+
+const skills = [
+  ['Programming', 'Python, SQL, MATLAB'],
+  ['Signal and image processing', 'Filtering, spectral analysis, sensor fusion, computer vision (OpenCV)'],
+  ['Data and machine learning', 'pandas, NumPy, SciPy, scikit-learn, dbt, DuckDB, InfluxDB, Power BI'],
+  ['Software and cloud', 'FastAPI, Streamlit, Docker, Git, GitHub Actions, Google Cloud, Azure'],
+  ['AI tooling', 'Claude Code'],
+  ['Spoken languages', 'French and Arabic (native), English (professional)'],
+];
+---
+
+<Base
+  title="Malek Azaiz, Signal Processing & Data Engineer"
+  description="Data and signal processing projects by Malek Azaiz, with working demos and measured results."
+  sections={[
+    ['projects', 'Projects'],
+    ['experience', 'Work experience'],
+    ['education', 'Education'],
+    ['skills', 'Skills'],
+  ]}
+>
+  <header class="intro">
+    <Image class="photo" src={photo} alt="Portrait of Malek Azaiz" width={176} densities={[1, 2, 3]} loading="eager" />
+    <div>
+    <h1>Malek Azaiz</h1>
+    <p class="headline">Signal Processing & Data Engineer</p>
+    <p>
+      I turn raw measurements into numbers people can trust, and into tools they can use. I have done this for more
+      than three years in automotive R&D, after training in signal and image processing at Institut d’Optique Graduate
+      School.
+    </p>
+    <ul class="links">
+      <li><a href="https://github.com/MalekAzaiz">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/malek-azaiz">LinkedIn</a></li>
+      <li><a href="mailto:malek.azaiz@gmail.com">malek.azaiz@gmail.com</a></li>
+    </ul>
+    </div>
+  </header>
+
+  <main id="content">
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul class="cards">
+        {
+          projects.map(({ id, data }) => (
+            <li class="card">
+              <div class="card-head">
+                <h3>
+                  <a href={`/projects/${id}/`}>{data.title}</a>
+                </h3>
+                <span class:list={['status', { active: data.status === 'live' }]}>{data.status}</span>
+              </div>
+              <p>{data.summary}</p>
+              <p class="tools">{data.tools.slice(0, 5).join(', ')}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Work experience</h2>
+      <ul class="jobs">
+        {
+          jobs.map((job) => (
+            <li>
+              <p class="dates">{job.dates}</p>
+              <div>
+                <h3>{job.role}</h3>
+                <p class="place">{job.place}</p>
+                <p>{job.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul class="jobs">
+        {
+          degrees.map((degree) => (
+            <li>
+              <p class="dates">{degree.dates}</p>
+              <div>
+                <h3>{degree.name}</h3>
+                <p class="place">{degree.place}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <p class="dates">Certificates</p>
+          <ul class="certificates">
+            {
+              certificates.map(({ name, by, url }) => (
+                <li>
+                  {url ? <a href={url}>{name}</a> : name}
+                  <span class="place">{by}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="skills">
+        {
+          skills.map(([name, list]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{list}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </main>
+</Base>
