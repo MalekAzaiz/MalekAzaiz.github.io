@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 const dist = new URL('../dist/', import.meta.url);
 // These sites refuse scripts even when the page is public: open them in a private window.
-const manual = ['www.linkedin.com', 'swim-analytics.streamlit.app'];
+const manual = ['www.linkedin.com', 'swim-analytics.streamlit.app', 'staketrack-demo.streamlit.app'];
 const own = 'malekazaiz.github.io';
 
 const urls = new Set();
