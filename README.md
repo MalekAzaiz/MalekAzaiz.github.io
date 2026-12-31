@@ -1,5 +1,7 @@
 # Portfolio
 
+**Live site: [malekazaiz.github.io](https://malekazaiz.github.io)**
+
 Source of my portfolio site, built with [Astro](https://astro.build) and published on GitHub Pages.
 
 ```
