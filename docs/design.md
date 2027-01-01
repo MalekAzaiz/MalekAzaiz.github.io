@@ -39,7 +39,7 @@ Blog, French version, contact form, analytics, custom domain.
 | 5 | StakeTrack | live demo, repo | complete |
 
 ## Project file
-`src/content/projects/<name>.md`, with checked fields: title, summary, proof, status, order, tools, result, image, and optional links (demo, API, repo). The build fails if a required field is missing. Cards and pages are generated from these files.
+`src/content/projects/<name>.md`, with checked fields: title, summary, proof, status, order, tools, result, image, and optional extra images and links (demo, API, repo). The build fails if a required field is missing. Cards and pages are generated from these files.
 
 ## Look
 Clean and text-first, one accent colour, light and dark themes, readable on mobile, keyboard accessible. Little or no JavaScript. A short contents list stays on the left on wide screens.

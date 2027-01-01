@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
+const images = [{ image: data.image, alt: data.imageAlt, caption: data.imageCaption }, ...data.moreImages];
 const links = [
   { label: 'Live demo', url: data.demo },
   { label: 'API documentation', url: data.api },
@@ -47,10 +48,14 @@ const sections: [string, string][] = [
 
     <Content />
 
-    <figure>
-      <Image src={data.image} alt={data.imageAlt} widths={[480, 960, 1440]} sizes="(max-width: 48rem) 100vw, 44rem" />
-      {data.imageCaption && <figcaption>{data.imageCaption}</figcaption>}
-    </figure>
+    {
+      images.map(({ image, alt, caption }) => (
+        <figure>
+          <Image src={image} alt={alt} widths={[480, 960, 1440]} sizes="(max-width: 48rem) 100vw, 44rem" />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+      ))
+    }
 
     <h2 id="result">Measured result</h2>
     <p class="result">{data.result}</p>

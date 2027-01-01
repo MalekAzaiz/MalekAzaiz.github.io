@@ -17,6 +17,10 @@ const projects = defineCollection({
       image: image(),
       imageAlt: z.string(),
       imageCaption: z.string().optional(),
+      /** More images, shown below the first one. */
+      moreImages: z
+        .array(z.strictObject({ image: image(), alt: z.string(), caption: z.string().optional() }))
+        .default([]),
       demo: z.url().optional(),
       api: z.url().optional(),
       repo: z.url().optional(),
