@@ -5,6 +5,7 @@
   --muted: #51605c;
   --line: #d5dedb;
   --accent: #0a665c;
+  --live: #15803d;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -13,6 +14,7 @@
     --muted: #a9b8b4;
     --line: #34403d;
     --accent: #6fd0c3;
+    --live: #4ade80;
   }
 }
 
@@ -69,7 +71,9 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .status { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
 .status::first-letter { text-transform: uppercase; }
 .status { display: inline-block; }
-.status.active { color: var(--accent); font-weight: 600; }
+/* The dot comes before the text, so ::first-letter cannot capitalise it here. */
+.status.active { color: var(--live); font-weight: 600; text-transform: capitalize; }
+.status.active::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; border-radius: 50%; background: currentColor; vertical-align: 0.08em; }
 
 .jobs { margin: 0; }
 .jobs li, .skills div { display: grid; gap: 0.25rem 1.5rem; margin-bottom: 1.5rem; }
