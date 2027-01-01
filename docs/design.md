@@ -33,9 +33,10 @@ Blog, French version, contact form, analytics, custom domain.
 | Order | Project | Links | Status |
 |---|---|---|---|
 | 1 | kora-elo | live site, API docs | live |
-| 2 | swim-analytics | live demo, repo | complete |
-| 3 | WeatherLake | repo | complete |
-| 4 | Football Fun Index | none yet | in progress |
+| 2 | Football Fun Index | live site, API docs, repo | live |
+| 3 | swim-analytics | live demo, repo | complete |
+| 4 | WeatherLake | repo | complete |
+| 5 | StakeTrack | live demo, repo | complete |
 
 ## Project file
 `src/content/projects/<name>.md`, with checked fields: title, summary, proof, status, order, tools, result, image, and optional links (demo, API, repo). The build fails if a required field is missing. Cards and pages are generated from these files.

@@ -3,7 +3,7 @@ title: WeatherLake
 summary: A cloud data pipeline that collected weather data for 15 cities and prepared it for a Power BI dashboard.
 proof: 324 of 340 pipeline runs succeeded
 status: complete
-order: 3
+order: 4
 tools: [Python, pandas, Azure Data Lake Storage, Azure Data Factory, Azure Functions, GitHub Actions, Power BI]
 result: 324 of 340 pipeline runs succeeded on GitHub Actions between June and August 2026 (95%).
 image: ./images/weatherlake.svg
